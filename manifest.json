@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "_about": "Pipeline In A Folder. Each app maps to a download endpoint. Keys starting with _ are ignored, which is how you leave comments in a json manifest.",
+  "_placeholders": "{version} {version_bare} {v_version} {version_nodots} {major} {minor} {patch} {major_minor} {platform} {arch} plus anything you define in an app's platforms block.",
+  "defaults": {
+    "strip_root": true
+  },
+  "apps": {
+    "blender": {
+      "display_name": "Blender",
+      "source": {
+        "type": "url_template",
+        "template": "https://download.blender.org/release/Blender{major_minor}/blender-{version}-{os_tag}.{ext}",
+        "latest": {
+          "type": "html_index",
+          "steps": [
+            {
+              "url": "https://download.blender.org/release/",
+              "pattern": "Blender([0-9]+\\.[0-9]+)/"
+            },
+            {
+              "url": "https://download.blender.org/release/Blender{prev}/",
+              "pattern": "blender-([0-9][0-9.]*)-{os_tag}"
+            }
+          ]
+        }
+      },
+      "platforms": {
+        "windows": {
+          "os_tag": "windows-x64",
+          "ext": "zip"
+        },
+        "linux": {
+          "os_tag": "linux-x64",
+          "ext": "tar.xz"
+        }
+      },
+      "notes": "macOS ships as .dmg only, which is not a portable archive, so it is deliberately absent."
+    },
+    "gaffer": {
+      "display_name": "GafferHQ",
+      "source": {
+        "type": "github_release",
+        "repo": "GafferHQ/gaffer",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "gaffer-{version}-windows.zip",
+            "*windows*.zip"
+          ],
+          "linux": [
+            "gaffer-{version}-linux*.tar.gz",
+            "*linux*.tar.gz"
+          ],
+          "macos": [
+            "*macos*.tar.gz",
+            "*macos*.zip"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {},
+        "macos": {}
+      }
+    },
+    "godot": {
+      "display_name": "Godot Engine",
+      "source": {
+        "type": "github_release",
+        "repo": "godotengine/godot",
+        "tag_pattern": "v?([0-9][0-9.]*)",
+        "tag_template": "{version}-stable",
+        "asset_match": {
+          "windows": [
+            "*win64.exe.zip"
+          ],
+          "linux": [
+            "*linux.x86_64.zip",
+            "*linux_x86_64.zip"
+          ],
+          "macos": [
+            "*macos.universal.zip"
+          ]
+        }
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {},
+        "macos": {}
+      }
+    },
+    "natron": {
+      "display_name": "Natron",
+      "source": {
+        "type": "github_release",
+        "repo": "NatronGitHub/Natron",
+        "asset_match": {
+          "windows": [
+            "*Windows*.zip",
+            "*win64*.zip"
+          ],
+          "linux": [
+            "*Linux*.tar.xz",
+            "*linux*.tar.xz"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      }
+    },
+    "opentoonz": {
+      "display_name": "OpenToonz",
+      "source": {
+        "type": "github_release",
+        "repo": "opentoonz/opentoonz",
+        "asset_match": {
+          "windows": [
+            "*win*.zip",
+            "*.zip"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {}
+      }
+    },
+    "meshroom": {
+      "display_name": "Meshroom",
+      "source": {
+        "type": "github_release",
+        "repo": "alicevision/Meshroom",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "*win64*.zip",
+            "*win*.zip"
+          ],
+          "linux": [
+            "*linux*.tar.gz",
+            "*linux*.tar.xz"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      }
+    },
+    "meshlab": {
+      "display_name": "MeshLab",
+      "source": {
+        "type": "github_release",
+        "repo": "cnr-isti-vclab/meshlab",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "*windows*.zip",
+            "*win*.zip"
+          ],
+          "linux": [
+            "*linux*.AppImage",
+            "*linux*.tar.gz"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      },
+      "strip_root": true
+    },
+    "shotcut": {
+      "display_name": "Shotcut",
+      "source": {
+        "type": "github_release",
+        "repo": "mltframework/shotcut",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "shotcut-win64-*.zip",
+            "*win64*.zip"
+          ],
+          "linux": [
+            "shotcut-linux-x86_64-*.txz",
+            "*linux*.txz"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      }
+    },
+    "pencil2d": {
+      "display_name": "Pencil2D",
+      "source": {
+        "type": "github_release",
+        "repo": "pencil2d/pencil",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "*win64*.zip",
+            "*windows*.zip"
+          ],
+          "linux": [
+            "*.AppImage"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      }
+    },
+    "synfig": {
+      "display_name": "Synfig Studio",
+      "source": {
+        "type": "github_release",
+        "repo": "synfig/synfig",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "linux": [
+            "*.AppImage"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "linux": {}
+      },
+      "notes": "Windows build is an installer .exe, not a portable zip."
+    },
+    "djv": {
+      "display_name": "DJV",
+      "source": {
+        "type": "github_release",
+        "repo": "darbyjohnston/DJV",
+        "tag_pattern": "v?(.+)",
+        "asset_match": {
+          "windows": [
+            "*Windows*.zip",
+            "*win*.zip"
+          ],
+          "linux": [
+            "*Linux*.tar.gz",
+            "*linux*.tar.gz"
+          ]
+        },
+        "scan_releases": 8
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      }
+    },
+    "ffmpeg": {
+      "display_name": "FFmpeg (BtbN builds)",
+      "source": {
+        "type": "github_release",
+        "repo": "BtbN/FFmpeg-Builds",
+        "asset_match": {
+          "windows": [
+            "ffmpeg-master-latest-win64-gpl.zip"
+          ],
+          "linux": [
+            "ffmpeg-master-latest-linux64-gpl.tar.xz"
+          ]
+        }
+      },
+      "platforms": {
+        "windows": {},
+        "linux": {}
+      },
+      "notes": "Rolling builds: the asset name never changes, so pin by date in your set file if you need reproducibility."
+    },
+    "krita": {
+      "display_name": "Krita",
+      "source": {
+        "type": "url_template",
+        "template": "https://download.kde.org/stable/krita/{version}/{file}",
+        "latest": {
+          "type": "html_index",
+          "url": "https://download.kde.org/stable/krita/",
+          "pattern": "([0-9]+\\.[0-9]+\\.[0-9]+)/"
+        }
+      },
+      "platforms": {
+        "windows": {
+          "file": "krita-{version}.zip"
+        },
+        "linux": {
+          "file": "krita-{version}-x86_64.appimage"
+        }
+      }
+    },
+    "_shorthand_example": "An app whose endpoint needs nothing else can be written as a bare string, exactly as in the original PIAF notes: \"myapp\": \"https://example.com/download/{version}/myapp-{version}.zip\". It becomes a url_template source with a windows/linux/macos platform list and no latest resolver, so it must be pinned in a set file."
+  },
+  "_scan_releases": "github_release apps may set scan_releases: N to walk back through up to N recent releases when the newest one has no asset for your platform (Meshroom, for instance, tags releases whose binaries live elsewhere)."
+}

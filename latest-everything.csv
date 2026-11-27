@@ -1,0 +1,13 @@
+# Equivalent to running piaf.py with no set file, but explicit.
+app,version
+blender,latest
+gaffer,latest
+godot,latest
+natron,latest
+meshroom,latest
+meshlab,latest
+shotcut,latest
+pencil2d,latest
+djv,latest
+krita,latest
+ffmpeg,latest

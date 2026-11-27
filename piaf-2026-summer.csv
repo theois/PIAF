@@ -1,0 +1,17 @@
+# PIAF set: 2026 summer
+# Columns: app,version[,platform][,sha256]
+#   version "latest" floats; anything else is pinned
+#   platform overrides --platform for that one row
+#   sha256 is optional; when present the download is verified
+app,version,platform,sha256
+blender,4.2.9,,
+gaffer,1.5.6.0,,
+godot,4.4.1,,
+natron,2.6.0,,
+meshroom,2023.3.0,,
+meshlab,2023.12,,
+shotcut,25.01.25,,
+pencil2d,0.7.0,,
+djv,2.0.8,,
+krita,5.2.9,,
+ffmpeg,latest,,
