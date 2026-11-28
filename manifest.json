@@ -296,7 +296,7 @@
       },
       "platforms": {
         "windows": {
-          "file": "krita-{version}.zip"
+          "file": "krita-x64-{version}.zip"
         },
         "linux": {
           "file": "krita-{version}-x86_64.appimage"
